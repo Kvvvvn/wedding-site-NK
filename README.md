@@ -1,6 +1,6 @@
-# Kevin & Natalia, 10.08.2028
+# Natalia & Kevin, 10.08.2028
 
-Wedding website for Kevin and Natalia's wedding in Podkarpacie, Poland.
+Wedding website for Natalia and Kevin's wedding in Podkarpacie, Poland.
 
 - `index.html` is the whole site (English and Polish text live in the `T` object near the top of the script).
 - `photo.jpg` is the save the date photo. `og.jpg` is the link preview image. `favicon.svg` is the tab icon.

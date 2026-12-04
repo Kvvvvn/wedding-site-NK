@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kevin & Natalia · 10.08.2028</title>
-<meta name="description" content="Kevin and Natalia are getting married in Podkarpacie, Poland on August 10, 2028. Travel info, Polish 101 and RSVP.">
-<meta property="og:title" content="Kevin & Natalia are getting married">
+<title>Natalia & Kevin · 10.08.2028</title>
+<meta name="description" content="Natalia and Kevin are getting married in Podkarpacie, Poland on August 10, 2028. Travel info, Polish 101 and RSVP.">
+<meta property="og:title" content="Natalia & Kevin are getting married">
 <meta property="og:description" content="Thursday, August 10, 2028 in Podkarpacie, Poland. Grab your passport and your dancing shoes.">
 <meta property="og:image" content="https://kvvvvn.github.io/wedding-site-NK/og.jpg">
 <meta property="og:url" content="https://kvvvvn.github.io/wedding-site-NK/">
@@ -241,7 +241,7 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Kevin and Natalia, back to top"><svg viewBox="-210 -210 420 420" aria-hidden="true" id="miniRose"></svg><span>K&amp;N</span></a>
+    <a class="logo" href="#top" aria-label="Natalia and Kevin, back to top"><svg viewBox="-210 -210 420 420" aria-hidden="true" id="miniRose"></svg><span>N&amp;K</span></a>
     <nav class="links" aria-label="Sections">
       <a href="#plan" data-i="nav_plan">The plan</a>
       <a href="#words" data-i="nav_words">Polish 101</a>
@@ -261,7 +261,7 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1><span class="w" style="--d:0">Kevin</span><span class="amp w" style="--d:1">&amp;</span><span class="w" style="--d:2">Natalia</span></h1>
+      <h1><span class="w" style="--d:0">Natalia</span><span class="amp w" style="--d:1">&amp;</span><span class="w" style="--d:2">Kevin</span></h1>
       <p class="when rise" style="--d:3" data-i="hero_when">are getting married in Poland on Thursday, August 10, 2028.</p>
       <p class="tag rise" style="--d:4" data-i="hero_tag">Grab your passport and your dancing shoes. Formal invitation to follow.</p>
       <div class="ctas rise" style="--d:5">
@@ -270,7 +270,7 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
       </div>
       <div class="days rise" style="--d:6"><b id="daysN">0</b><span data-i="days_to_go">days to go</span></div>
     </div>
-    <svg class="rosette" id="rosette" viewBox="-215 -215 430 430" role="img" aria-label="Kevin and Natalia's photo inside a colorful Polish paper-cut rosette"></svg>
+    <svg class="rosette" id="rosette" viewBox="-215 -215 430 430" role="img" aria-label="Natalia and Kevin's photo in the middle of a paper-cut sunflower"></svg>
   </div>
 </section>
 
@@ -420,7 +420,7 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
     <div class="bye">Do zobaczenia!</div>
     <p class="sub" data-i="ft_sub">That's Polish for see you soon.</p>
     <p class="contact"><span data-i="ft_q">Questions? Email us at</span> <a href="mailto:natalia.kevin.wedding@gmail.com">natalia.kevin.wedding@gmail.com</a></p>
-    <p class="fine">Kevin &amp; Natalia, Podkarpacie, 2028</p>
+    <p class="fine">Natalia &amp; Kevin, Podkarpacie, 2028</p>
   </div>
 </footer>
 <canvas class="confetti" id="confetti"></canvas>
@@ -573,24 +573,30 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- paper-cut rosette ---------- */
-const C={cobalt:'#1E3A9E',poppy:'#EF4B3C',sun:'#FFC53D',meadow:'#2F8F5B',peony:'#F4A6B8',paper:'#F7F8FC'};
+/* ---------- paper-cut sunflower ---------- */
+const C={cobalt:'#1E3A9E',poppy:'#EF4B3C',sun:'#FFC53D',meadow:'#2F8F5B',peony:'#F4A6B8',paper:'#F7F8FC',
+  petal:'#FFC93C',petalBack:'#F4A11D',petalTip:'#FFDC6E',leaf:'#2F8F5B',leafDark:'#23724A',seed:'#5A3820',seedDark:'#3B2414',seedDot:'#8C5A2E'};
 function petal(rIn,rOut,w){const m=rOut-rIn;return `M0 ${-rIn}C${w} ${-rIn-m*.3} ${w*.95} ${-rOut+w*.75} 0 ${-rOut}C${-w*.95} ${-rOut+w*.75} ${-w} ${-rIn-m*.3} 0 ${-rIn}Z`;}
 function leaf(rIn,rOut,w){const m=rOut-rIn;return `M0 ${-rIn}C${w} ${-rIn-m*.25} ${w} ${-rOut+m*.25} 0 ${-rOut}C${-w} ${-rOut+m*.25} ${-w} ${-rIn-m*.25} 0 ${-rIn}Z`;}
-function scallop(r,n){let d='';for(let i=0;i<=n;i++){const a=i/n*Math.PI*2-Math.PI/2,x=r*Math.cos(a),y=r*Math.sin(a);if(i===0)d+=`M${x.toFixed(2)} ${y.toFixed(2)}`;else{const s=(Math.PI*r/n)*1.02;d+=`A${s.toFixed(2)} ${s.toFixed(2)} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}`;}}return d+'Z';}
 function ring(n,shape,fill,off=0,extra=''){let g='';for(let i=0;i<n;i++)g+=`<path d="${shape}" fill="${fill}" transform="rotate(${(i*360/n+off).toFixed(2)})"/>`;return g+extra;}
-function dots(n,r,rad,fill,off=0){let g='';for(let i=0;i<n;i++){const a=(i*360/n+off)*Math.PI/180;g+=`<circle cx="${(r*Math.sin(a)).toFixed(2)}" cy="${(-r*Math.cos(a)).toFixed(2)}" r="${rad}" fill="${fill}"/>`;}return g;}
+function seeds(rMin,rMax,count,fill,size){ // golden-angle spiral, like a real sunflower head
+  let g='';const ga=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<count;i++){const t=(i+.5)/count,r=Math.sqrt(t*(rMax*rMax-rMin*rMin)+rMin*rMin),a=i*ga;
+    g+=`<circle cx="${(r*Math.cos(a)).toFixed(2)}" cy="${(r*Math.sin(a)).toFixed(2)}" r="${(size*(.75+.5*t)).toFixed(2)}" fill="${fill}"/>`;}
+  return g;
+}
 function rosetteSVG(opts={}){
   const photo=opts.photo, id=opts.id||'r';
+  // big leaves behind the petals, at uneven angles like a real stem
+  const leaves=[[38,1],[148,1.04],[226,.94],[322,1]].map(([a,k])=>
+    `<g transform="rotate(${a})"><path d="${leaf(120,246*k,62*k)}" fill="${C.leaf}"/><path d="M0 -124 L0 ${(-236*k).toFixed(0)}" stroke="${C.leafDark}" stroke-width="5" stroke-linecap="round"/></g>`).join('');
   const layers=[
-    dots(28,203,5,C.sun,6.43),
-    `<path d="${scallop(186,24)}" fill="${C.poppy}"/>`+dots(24,170,4,C.paper,7.5),
-    ring(16,petal(96,178,30),C.peony),
-    ring(16,petal(96,160,19),C.cobalt,11.25)+dots(16,138,4.5,C.paper,11.25),
-    ring(12,leaf(92,134,15),C.meadow,15),
-    `<path d="${scallop(105,32)}" fill="${C.sun}"/>`,
-    photo?`<circle r="96" fill="${C.paper}"/><clipPath id="${id}clip"><circle r="89"/></clipPath><image href="photo.jpg" x="-92" y="-100" width="184" height="276" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}clip)"/>`
-         :`<circle r="96" fill="${C.paper}"/><circle r="70" fill="${C.cobalt}"/>`+dots(8,40,9,C.sun)+`<circle r="18" fill="${C.poppy}"/>`
+    leaves,
+    ring(22,petal(100,206,25),C.petalBack,8.18),
+    ring(22,petal(100,190,23),C.petal)+ring(22,petal(152,186,9),C.petalTip),
+    `<circle r="112" fill="${C.seedDark}"/>`+seeds(photo?88:6,110,photo?110:150,C.seed,photo?4.4:4.8),
+    photo?`<circle r="87" fill="${C.seedDark}"/><clipPath id="${id}clip"><circle r="83"/></clipPath><image href="photo.jpg" x="-86" y="-94" width="172" height="258" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}clip)"/>`
+         :seeds(4,98,120,C.seedDot,3.4)
   ];
   const n=layers.length;
   return layers.map((g,i)=>`<g class="ly" style="--i:${n-1-i}">${g}</g>`).join('');
