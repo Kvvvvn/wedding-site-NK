@@ -111,7 +111,7 @@ section{position:relative}
 .face{position:absolute;inset:0;padding:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid rgba(184,151,110,.55)}
 .face.f{background:transparent;color:#fff}
 .card:hover .face.f{border-color:var(--gold)}
-.face.b{background:var(--bg);color:var(--ink);transform:rotateY(180deg);border-color:var(--gold)}
+.face.b{background:#FAF8F4;color:var(--ink);transform:rotateY(180deg);border-color:var(--gold)}
 .face .pl{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(32px,3vw,40px);line-height:1.05}
 .face.f .pl{color:#fff}
 .face .say{margin-top:10px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2)}
@@ -574,7 +574,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce) document.documentElement.classList.add('anim');
 
 /* ---------- content builders ---------- */
-const CARD_COLORS=[['#1F3D2B','#152B1E','3deg'],['#1F3D2B','#152B1E','-2deg'],['#1F3D2B','#152B1E','2deg'],['#1F3D2B','#152B1E','-3deg'],['#1F3D2B','#152B1E','2deg'],['#1F3D2B','#152B1E','-2deg']];
 const flipIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
 const TIP_ICONS=[
  ['var(--cobalt)','<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>'],
@@ -586,7 +585,7 @@ const TIP_ICONS=[
 ];
 function build(){
   const t=T[lang];
-  $('cards').innerHTML=t.words.map((w,i)=>{const [bg,sh,tilt]=CARD_COLORS[i];return `<button class="card" type="button" aria-pressed="false" style="--bg:${bg};--sh:${sh};--tilt:${tilt}">
+  $('cards').innerHTML=t.words.map((w,i)=>{return `<button class="card" type="button" aria-pressed="false">
     <span class="in"><span class="face f"><span class="pl">${w[0]}</span><span class="say">${w[1]}</span><span class="hint">${flipIcon}${t.flip}</span></span>
     <span class="face b"><span class="pl">${w[0]}</span><p>${w[2]}</p><span class="hint">${flipIcon}${t.flip_back}</span></span></span></button>`;}).join('');
   document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')));
