@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* simple palette: sunflower-stem green + sunflower yellow on warm white */
+  /* simple palette: deep green + warm yellow on warm white */
   --paper:#FBFAF5; --white:#FFFFFF; --cobalt:#1F3D2B; --deep:#152B1E; --poppy:#B9850C; --sun:#F3B82F;
   --meadow:#1F3D2B; --peony:#F3B82F; --sky:#F1F1E8; --soft:#5E6B61; --line:rgba(31,61,43,.13); --err:#B3402F;
   --display:"Unbounded", system-ui, sans-serif; --body:"Onest", system-ui, sans-serif;
@@ -67,16 +67,18 @@ section{position:relative}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .days{display:inline-flex;align-items:baseline;gap:8px;margin-top:26px;background:var(--sun);color:var(--deep);border-radius:999px;padding:8px 16px 8px 14px;font-weight:600;font-size:15px}
 .days b{font:700 18px var(--display)}
-.rosette{width:100%;max-width:640px;justify-self:center;aspect-ratio:1;overflow:visible}
-.rosette .ly{transform-box:view-box;transform-origin:50% 50%;filter:drop-shadow(0 4px 0 rgba(21,43,30,.13))}
-.anim .rosette .ly{animation:unfold 1s cubic-bezier(.2,1.25,.35,1) both;animation-delay:calc(var(--i) * 95ms + 120ms)}
-@keyframes unfold{from{opacity:0;transform:scale(.35) rotate(-70deg)}to{opacity:1;transform:none}}
+.hero-photo{margin:0;width:100%;max-width:470px;justify-self:center;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:#E9E6DA;box-shadow:0 34px 70px -34px rgba(21,43,30,.5)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.anim .hero-photo{animation:reveal 1.1s cubic-bezier(.2,.8,.2,1) both .1s}
+.anim .hero-photo img{animation:settle 1.6s cubic-bezier(.2,.8,.2,1) both .1s}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0 round 26px)}to{clip-path:inset(0 0 0 0 round 26px)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:none}}
 .anim .hero h1 .w,.anim .hero .rise{animation:rise .8s cubic-bezier(.2,1,.3,1) both;animation-delay:calc(var(--d) * 90ms + 700ms)}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media(max-width:860px){
   .hero{padding-top:90px;min-height:auto}
   .hero .wrap{grid-template-columns:1fr;text-align:center}
-  .rosette{order:-1;max-width:min(420px,86vw)}
+  .hero-photo{order:-1;max-width:min(400px,86vw)}
   .hero .tag{margin-left:auto;margin-right:auto}
   .hero .ctas{justify-content:center}
 }
@@ -159,7 +161,6 @@ details p{color:var(--soft);padding:0 44px 24px 0;font-size:17px}
 .rsvp h2{color:#fff}
 .rsvp .lead{color:#CFDACF}
 .rgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:start}
-.rsvp-rose{width:min(320px,70%);margin-top:40px;opacity:.95}
 .form-card{background:#fff;color:var(--cobalt);border-radius:32px;padding:clamp(24px,4vw,44px);box-shadow:0 10px 0 var(--deep);min-height:470px;display:flex;flex-direction:column}
 .progress{display:flex;gap:6px}
 .progress i{flex:1;height:6px;border-radius:6px;background:var(--sky);transition:background .3s}
@@ -211,7 +212,7 @@ details p{color:var(--soft);padding:0 44px 24px 0;font-size:17px}
 .done .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .done .btn{padding:13px 20px;font-size:15px}
 .linkish{background:none;border:0;font:600 15px var(--body);color:var(--soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-top:18px}
-@media(max-width:900px){.rgrid{grid-template-columns:1fr}.rsvp-rose{display:none}}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr}}
 
 /* guests (owner only) */
 .guests{display:none;margin-top:26px;background:rgba(255,255,255,.08);border-radius:24px;padding:22px;color:#fff}
@@ -229,7 +230,6 @@ footer .sub{font-size:19px;color:#CFDACF;margin-top:12px}
 footer .contact{margin-top:40px;font-size:17px}
 footer .contact a{font-weight:600;color:#fff}
 footer .fine{margin-top:50px;font-size:14px;color:#93A595}
-footer svg{width:64px;height:64px;margin:0 auto 26px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
 
@@ -243,7 +243,7 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Natalia and Kevin, back to top"><svg viewBox="-210 -210 420 420" aria-hidden="true" id="miniRose"></svg><span>N&amp;K</span></a>
+    <a class="logo" href="#top" aria-label="Natalia and Kevin, back to top"><span>N&amp;K</span></a>
     <nav class="links" aria-label="Sections">
       <a href="#plan" data-i="nav_plan">The plan</a>
       <a href="#words" data-i="nav_words">Polish 101</a>
@@ -272,7 +272,7 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
       </div>
       <div class="days rise" style="--d:6"><b id="daysN">0</b><span data-i="days_to_go">days to go</span></div>
     </div>
-    <svg class="rosette" id="rosette" viewBox="-215 -215 430 430" role="img" aria-label="Natalia and Kevin's photo in the middle of a paper-cut sunflower"></svg>
+    <figure class="hero-photo"><img src="photo.jpg" alt="Natalia and Kevin on the beach at sunset" width="1100" height="1650"></figure>
   </div>
 </section>
 
@@ -333,7 +333,6 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
     <div>
       <h2 data-i="r_title">Will we see you in Poland?</h2>
       <p class="lead" data-i="r_lead">Your formal invitation is on its way. Telling us early helps us plan hotels and rides.</p>
-      <svg class="rsvp-rose" id="rsvpRose" viewBox="-215 -215 430 430" aria-hidden="true"></svg>
     </div>
     <div>
       <div class="form-card">
@@ -418,7 +417,6 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
 
 <footer>
   <div class="wrap">
-    <svg viewBox="-210 -210 420 420" id="footRose" aria-hidden="true"></svg>
     <div class="bye">Do zobaczenia!</div>
     <p class="sub" data-i="ft_sub">That's Polish for see you soon.</p>
     <p class="contact"><span data-i="ft_q">Questions? Email us at</span> <a href="mailto:natalia.kevin.wedding@gmail.com">natalia.kevin.wedding@gmail.com</a></p>
@@ -575,38 +573,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- paper-cut sunflower ---------- */
-const C={
-  petal:'#FFC93C',petalBack:'#F4A11D',petalTip:'#FFDC6E',leaf:'#3D6B4B',leafDark:'#2C5238',seed:'#5A3820',seedDark:'#3B2414',seedDot:'#8C5A2E'};
-function petal(rIn,rOut,w){const m=rOut-rIn;return `M0 ${-rIn}C${w} ${-rIn-m*.3} ${w*.95} ${-rOut+w*.75} 0 ${-rOut}C${-w*.95} ${-rOut+w*.75} ${-w} ${-rIn-m*.3} 0 ${-rIn}Z`;}
-function leaf(rIn,rOut,w){const m=rOut-rIn;return `M0 ${-rIn}C${w} ${-rIn-m*.25} ${w} ${-rOut+m*.25} 0 ${-rOut}C${-w} ${-rOut+m*.25} ${-w} ${-rIn-m*.25} 0 ${-rIn}Z`;}
-function ring(n,shape,fill,off=0,extra=''){let g='';for(let i=0;i<n;i++)g+=`<path d="${shape}" fill="${fill}" transform="rotate(${(i*360/n+off).toFixed(2)})"/>`;return g+extra;}
-function seeds(rMin,rMax,count,fill,size){ // golden-angle spiral, like a real sunflower head
-  let g='';const ga=Math.PI*(3-Math.sqrt(5));
-  for(let i=0;i<count;i++){const t=(i+.5)/count,r=Math.sqrt(t*(rMax*rMax-rMin*rMin)+rMin*rMin),a=i*ga;
-    g+=`<circle cx="${(r*Math.cos(a)).toFixed(2)}" cy="${(r*Math.sin(a)).toFixed(2)}" r="${(size*(.75+.5*t)).toFixed(2)}" fill="${fill}"/>`;}
-  return g;
-}
-function rosetteSVG(opts={}){
-  const photo=opts.photo, id=opts.id||'r';
-  // big leaves behind the petals, at uneven angles like a real stem
-  const leaves=[[38,1],[148,1.04],[226,.94],[322,1]].map(([a,k])=>
-    `<g transform="rotate(${a})"><path d="${leaf(120,246*k,62*k)}" fill="${C.leaf}"/><path d="M0 -124 L0 ${(-236*k).toFixed(0)}" stroke="${C.leafDark}" stroke-width="5" stroke-linecap="round"/></g>`).join('');
-  const layers=[
-    leaves,
-    ring(22,petal(100,206,25),C.petalBack,8.18),
-    ring(22,petal(100,190,23),C.petal)+ring(22,petal(152,186,9),C.petalTip),
-    `<circle r="112" fill="${C.seedDark}"/>`+seeds(photo?88:6,110,photo?110:150,C.seed,photo?4.4:4.8),
-    photo?`<circle r="87" fill="${C.seedDark}"/><clipPath id="${id}clip"><circle r="83"/></clipPath><image href="photo.jpg" x="-86" y="-94" width="172" height="258" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}clip)"/>`
-         :seeds(4,98,120,C.seedDot,3.4)
-  ];
-  const n=layers.length;
-  return layers.map((g,i)=>`<g class="ly" style="--i:${n-1-i}">${g}</g>`).join('');
-}
-$('rosette').innerHTML=rosetteSVG({photo:true,id:'hero'});
-$('rsvpRose').innerHTML=rosetteSVG({id:'rs'});
-$('miniRose').innerHTML=rosetteSVG({id:'mini'});
-$('footRose').innerHTML=rosetteSVG({id:'ft'});
 if(!reduce) document.documentElement.classList.add('anim');
 
 /* ---------- content builders ---------- */
@@ -847,7 +813,7 @@ $('form').addEventListener('submit',async e=>{
 });
 $('edit').onclick=()=>{ lastDone=null; $('done').classList.remove('on'); $('form').style.display='flex'; $('progress').style.visibility=''; $('stepnum').style.visibility=''; dir=-1; step=1; renderStep(true); };
 $('copyBtn').onclick=async()=>{ try{ await navigator.clipboard.writeText($('summary').textContent); $('copyBtn').textContent=T[lang].fb_copied; setTimeout(()=>$('copyBtn').textContent=T[lang].fb_copy,1800);}catch(e){ const r=document.createRange(); r.selectNodeContents($('summary')); const s=getSelection(); s.removeAllRanges(); s.addRange(r);} };
-/* ---------- confetti in rosette colors ---------- */
+/* ---------- confetti ---------- */
 function confetti(){
   if(reduce) return; const c=$('confetti'),x=c.getContext('2d'),dpr=devicePixelRatio||1; c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.setTransform(dpr,0,0,dpr,0,0);
   const cols=['#F3B82F','#FFD66B','#1F3D2B','#7C9A72','#5A3820'];
