@@ -194,6 +194,12 @@ details p{color:var(--soft);padding:0 44px 24px 0;font-size:17px}
 .nav-row .back[hidden]{visibility:hidden;display:block}
 .review{background:var(--paper);border-radius:18px;padding:16px 18px;font-size:16px;line-height:1.7;margin-bottom:16px}
 .review b{font-weight:600}
+.vtext{color:var(--soft);font-size:17px;margin:-8px 0 18px}
+.vtext b{color:var(--cobalt)}
+#code{font:700 26px var(--display);letter-spacing:.3em;text-align:center}
+.vlinks{display:flex;flex-wrap:wrap;gap:4px 20px}
+.vlinks .linkish{margin-top:4px}
+.notice{margin-top:14px;background:#E7F5EC;color:#1D5E3A;border-radius:14px;padding:12px 16px;font-weight:600;font-size:15px}
 .done{display:none;flex-direction:column;align-items:flex-start;flex:1;justify-content:center;animation:stepin .5s cubic-bezier(.2,1,.3,1)}
 .done.on{display:flex}
 .done h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em}
@@ -331,12 +337,13 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
       <div class="form-card">
         <div class="progress" id="progress"></div>
         <div class="stepnum" id="stepnum"></div>
+        <div class="notice" id="notice" role="status" hidden></div>
         <form id="form" novalidate style="display:flex;flex-direction:column;flex:1">
           <div class="step on" data-step="1">
             <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="q" data-i="s1_q">First, who are you?</div>
             <div class="field"><label for="name" data-i="s1_name">Your name</label><input id="name" autocomplete="name" data-ph="s1_name_ph" placeholder="First and last name"></div>
-            <div class="field"><label for="email" data-i="s1_email">Email, so we can send you updates</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="email" data-i="s1_email">Email (we use it if you change your RSVP later)</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
             <div class="err" id="err1" role="alert"></div>
           </div>
           <div class="step" data-step="2">
@@ -375,6 +382,13 @@ footer svg{width:64px;height:64px;margin:0 auto 26px}
             <div class="q" data-i="s6_q">Last thing. Want to leave us a note?</div>
             <div class="field"><label for="note" class="sr" data-i="s6_note">Your note (optional)</label><textarea id="note" data-ph="s6_note_ph" placeholder="Say hi, share a memory, anything"></textarea></div>
             <div class="review" id="review"></div>
+          </div>
+          <div class="step" data-step="7">
+            <div class="q" data-i="v_q">Looks like you've already RSVP'd</div>
+            <p class="vtext" id="vText"></p>
+            <div class="field"><label for="code" data-i="v_code">Code from the email</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></div>
+            <div class="err" id="err7" role="alert"></div>
+            <div class="vlinks"><button type="button" class="linkish" id="resend" data-i="v_resend">Send a new code</button><button type="button" class="linkish" id="otherEmail" data-i="v_other">Use a different email</button></div>
           </div>
           <div class="nav-row">
             <button type="button" class="back" id="back" hidden data-i="b_back">Back</button>
@@ -462,7 +476,7 @@ en:{
  ],
  r_title:"Will we see you in Poland?", r_lead:"Your formal invitation is on its way. Telling us early helps us plan hotels and rides.",
  step_of:"Step {a} of {b}",
- s1_q:"First, who are you?", s1_name:"Your name", s1_name_ph:"First and last name", s1_email:"Email, so we can send you updates",
+ s1_q:"First, who are you?", s1_name:"Your name", s1_name_ph:"First and last name", s1_email:"Email (we use it if you change your RSVP later)",
  s2_q:"Can you make it?", s2_yes:"Yes, I'll be there", s2_no:"Sadly, I can't make it",
  s3_q:"How many people are in your party, including you?", s3_names:"Their names (optional)", s3_names_ph:"Who's coming with you?",
  s4_q:"Where are you flying in from?", s4_us:"USA", s4_pl:"Poland", s4_else:"Somewhere else", s4_hotel:"Do you need a hotel?", s4_hy:"Yes, please", s4_hn:"No, I'm set", s4_hm:"Not sure yet",
@@ -470,6 +484,13 @@ en:{
  s6_q:"Last thing. Want to leave us a note?", s6_note:"Your note (optional)", s6_note_ph:"Say hi, share a memory, anything",
  b_back:"Back", b_next:"Next", b_send:"Send RSVP", b_sending:"Sending…", b_edit:"Change my answers",
  e_name:"Add your name so we know who's replying.", e_attend:"Pick one so we know if you're coming.",
+ e_email:"Add a valid email so you can find your RSVP later.", e_taken:"That email already has an RSVP. Please use your own email.", e_generic:"Something went wrong. Please try again.",
+ b_checking:"Checking…", v_step:"Confirm it's you", v_q:"Looks like you've already RSVP'd", v_text:"We just sent a code to {email}. Enter it below to see and change your answers.",
+ v_code:"Code from the email", v_verify:"Confirm", v_resend:"Send a new code", v_resent:"We sent a new code.", v_other:"Use a different email",
+ v_bad:"Enter the code from the email, numbers only.", v_wrong:"That code didn't work. Check it, or send a new one.",
+ v_send_fail:"We couldn't send a code right now. Try again in a minute, or email us at natalia.kevin.wedding@gmail.com.",
+ v_welcome:"Welcome back! Your saved answers are filled in, so change anything you like.",
+ d_upd_t:"Your RSVP is updated", d_upd_b:"Thanks! We saved your new answers.",
  d_yes_t:"You're on the list!", d_yes_b:"We can't wait to see you in Poland. Start stretching for the dance floor.",
  d_no_t:"We'll miss you", d_no_b:"Thanks for letting us know. We'll raise a glass for you.",
  fb_t:"One more step", fb_b:"Copy your answers and email them to us at", fb_copy:"Copy answers", fb_copied:"Copied", fb_mail:"Open email",
@@ -523,7 +544,7 @@ pl:{
  ],
  r_title:"Zobaczymy się w Polsce?", r_lead:"Oficjalne zaproszenie jest w drodze. Wczesna odpowiedź pomoże nam zaplanować noclegi i transport.",
  step_of:"Krok {a} z {b}",
- s1_q:"Na początek, kim jesteś?", s1_name:"Imię i nazwisko", s1_name_ph:"Imię i nazwisko", s1_email:"E-mail, żebyśmy mogli wysyłać informacje",
+ s1_q:"Na początek, kim jesteś?", s1_name:"Imię i nazwisko", s1_name_ph:"Imię i nazwisko", s1_email:"E-mail (przyda się, gdy zechcesz zmienić odpowiedź)",
  s2_q:"Będziesz z nami?", s2_yes:"Tak, będę", s2_no:"Niestety, nie dam rady",
  s3_q:"Ile osób przyjdzie, razem z Tobą?", s3_names:"Ich imiona (opcjonalnie)", s3_names_ph:"Kto przyjdzie z Tobą?",
  s4_q:"Skąd przylatujesz?", s4_us:"USA", s4_pl:"Polska", s4_else:"Z innego kraju", s4_hotel:"Potrzebujesz noclegu?", s4_hy:"Tak, poproszę", s4_hn:"Nie, mam nocleg", s4_hm:"Jeszcze nie wiem",
@@ -531,6 +552,13 @@ pl:{
  s6_q:"Na koniec, chcesz nam coś napisać?", s6_note:"Wiadomość (opcjonalnie)", s6_note_ph:"Przywitaj się, podziel się wspomnieniem",
  b_back:"Wstecz", b_next:"Dalej", b_send:"Wyślij", b_sending:"Wysyłanie…", b_edit:"Zmień odpowiedzi",
  e_name:"Wpisz imię, żebyśmy wiedzieli, kto odpowiada.", e_attend:"Wybierz jedną opcję.",
+ e_email:"Wpisz poprawny adres e-mail, żeby móc później znaleźć swoją odpowiedź.", e_taken:"Ten adres ma już zapisaną odpowiedź. Użyj swojego adresu.", e_generic:"Coś poszło nie tak. Spróbuj ponownie.",
+ b_checking:"Sprawdzanie…", v_step:"Potwierdź, że to Ty", v_q:"Masz już zapisaną odpowiedź", v_text:"Wysłaliśmy kod na adres {email}. Wpisz go poniżej, żeby zobaczyć i zmienić odpowiedzi.",
+ v_code:"Kod z e-maila", v_verify:"Potwierdź", v_resend:"Wyślij nowy kod", v_resent:"Wysłaliśmy nowy kod.", v_other:"Użyj innego adresu",
+ v_bad:"Wpisz kod z e-maila (same cyfry).", v_wrong:"Ten kod nie działa. Sprawdź go albo wyślij nowy.",
+ v_send_fail:"Nie udało się teraz wysłać kodu. Spróbuj za minutę albo napisz do nas: natalia.kevin.wedding@gmail.com.",
+ v_welcome:"Witaj ponownie! Twoje odpowiedzi są już wpisane, możesz je zmienić.",
+ d_upd_t:"Odpowiedź zaktualizowana", d_upd_b:"Dziękujemy! Zapisaliśmy nowe odpowiedzi.",
  d_yes_t:"Jesteś na liście!", d_yes_b:"Nie możemy się doczekać spotkania w Polsce. Rozgrzewajcie się przed parkietem.",
  d_no_t:"Będzie nam Ciebie brakować", d_no_b:"Dziękujemy za informację. Wzniesiemy za Ciebie toast.",
  fb_t:"Jeszcze jeden krok", fb_b:"Skopiuj odpowiedzi i wyślij je do nas na adres", fb_copy:"Kopiuj", fb_copied:"Skopiowano", fb_mail:"Otwórz e-mail",
@@ -671,18 +699,20 @@ const steps=[...document.querySelectorAll('.step')];
 $('progress').innerHTML=Array.from({length:TOTAL},()=>'<i></i>').join('');
 function stepPath(){ return st.attend==='no' ? [1,2,6] : [1,2,3,4,5,6]; }
 function renderStep(animate=true){
-  const t=T[lang], seq=stepPath(), idx=seq.indexOf(step);
+  const t=T[lang], seq=stepPath(), idx=step===7?0:seq.indexOf(step);
   steps.forEach(s=>{const on=+s.dataset.step===step; s.classList.toggle('on',on); if(on&&animate){s.classList.toggle('back',dir<0); s.style.animation='none'; void s.offsetWidth; s.style.animation='';}});
   document.querySelectorAll('#progress i').forEach((el,i)=>el.classList.toggle('on',i<Math.round((idx+1)/seq.length*TOTAL)));
-  $('stepnum').textContent=t.step_of.replace('{a}',idx+1).replace('{b}',seq.length);
-  $('back').hidden = idx===0;
-  $('next').textContent = step===6 ? t.b_send : t.b_next;
+  $('stepnum').textContent= step===7 ? t.v_step : t.step_of.replace('{a}',idx+1).replace('{b}',seq.length);
+  $('back').hidden = idx===0 && step!==7;
+  $('next').textContent = step===7 ? t.v_verify : step===6 ? t.b_send : t.b_next;
+  if(step===7) $('vText').innerHTML=esc(t.v_text).replace('{email}','<b>'+esc(verifyEmail||'')+'</b>');
   if(step===6) $('review').innerHTML=summaryLines(collect()).map(([k,v])=>`<b>${esc(k)}:</b> ${esc(v)}`).join('<br>');
 }
 function setErr(n,msg){ const el=$('err'+n); if(el) el.textContent=msg||''; }
 function validate(){
   const t=T[lang];
-  if(step===1){ if(!$('name').value.trim()){ setErr(1,t.e_name); $('name').focus(); return false;} setErr(1); }
+  if(step===1){ if(!$('name').value.trim()){ setErr(1,t.e_name); $('name').focus(); return false;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())){ setErr(1,t.e_email); $('email').focus(); return false;} setErr(1); }
   if(step===2){ if(!st.attend){ setErr(2,t.e_attend); return false;} setErr(2); }
   return true;
 }
@@ -699,8 +729,8 @@ document.querySelectorAll('[data-field]').forEach(g=>g.addEventListener('click',
 }));
 $('minus').onclick=()=>{st.count=Math.max(1,st.count-1);$('count').textContent=st.count;};
 $('plus').onclick=()=>{st.count=Math.min(12,st.count+1);$('count').textContent=st.count;};
-$('back').onclick=()=>go(-1);
-$('name').addEventListener('input',()=>setErr(1));
+$('back').onclick=()=>{ if(step===7){ dir=-1; step=1; setErr(7); renderStep(true); return; } go(-1); };
+$('name').addEventListener('input',()=>setErr(1)); $('email').addEventListener('input',()=>setErr(1)); $('code').addEventListener('input',()=>setErr(7));
 function collect(){ const y=st.attend==='yes';
   return {name:$('name').value.trim(),email:$('email').value.trim(),attend:st.attend,count:y?st.count:0,others:y?$('others').value.trim():'',
     from:y?(st.from||''):'',hotel:y?(st.hotel||''):'',diet:y?$('diet').value.trim():'',song:y?$('song').value.trim():'',note:$('note').value.trim(),lang}; }
@@ -712,34 +742,102 @@ function summaryLines(d){
 }
 let lastDone=null, guestRows=null;
 const SUPABASE_URL='https://ohwazmhfeqtmkpktsvxs.supabase.co';
-const SUPABASE_KEY='sb_publishable_5_69wBmEmlh6SCYvGQfoLg_PqhnA5l9'; // public key: can only add RSVPs, never read them
-async function saveRsvp(d){
-  const row={name:d.name,email:d.email||null,attending:d.attend==='yes',party_size:d.attend==='yes'?d.count:0,guest_names:d.others||null,
-    flying_from:d.from||null,needs_hotel:d.hotel||null,dietary:d.diet||null,song:d.song||null,note:d.note||null,lang:d.lang};
-  const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),12000);
+const SUPABASE_KEY='sb_publishable_5_69wBmEmlh6SCYvGQfoLg_PqhnA5l9'; // public key: can add an RSVP, never read the list
+let editSession=null;   // {id, token, email}: lives only in this open page, gone on refresh
+let authToken=null, authEmail=null, verifyEmail=null;
+async function api(path,body,bearer){
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),12000);
   try{
-    const r=await fetch(SUPABASE_URL+'/rest/v1/rsvps',{method:'POST',signal:ctl.signal,headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)});
-    return r.ok;
-  }catch(e){ return false; } finally{ clearTimeout(timer); }
+    const h={'apikey':SUPABASE_KEY,'Content-Type':'application/json'}; if(bearer) h.Authorization='Bearer '+bearer;
+    const r=await fetch(SUPABASE_URL+path,{method:'POST',headers:h,body:JSON.stringify(body),signal:ctl.signal});
+    const txt=await r.text(); let j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){}
+    return {ok:r.ok,data:j};
+  }catch(e){ return {ok:false,data:null}; } finally{ clearTimeout(timer); }
 }
+const rpc=async(fn,args,bearer)=>{ const r=await api('/rest/v1/rpc/'+fn,args,bearer); return r.ok?r.data:null; };
+function payload(d){ return {name:d.name,email:d.email,attending:d.attend==='yes',party_size:d.attend==='yes'?d.count:0,guest_names:d.others||null,
+  flying_from:d.from||null,needs_hotel:d.hotel||null,dietary:d.diet||null,song:d.song||null,note:d.note||null,lang:d.lang}; }
+function busy(on,label){ const b=$('next'); b.disabled=on; if(on) b.textContent=label; else renderStep(false); }
+function notice(msg){ const n=$('notice'); if(msg){ n.textContent=msg; n.hidden=false; } else n.hidden=true; }
+async function sendCode(email){ const r=await api('/auth/v1/otp',{email,create_user:true}); return r.ok; }
+async function startVerify(email){
+  verifyEmail=email; $('code').value=''; setErr(7); dir=1; step=7; renderStep(true);
+  document.querySelector('.form-card').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  const ok=await sendCode(email); if(!ok) setErr(7,T[lang].v_send_fail); else $('code').focus({preventScroll:true});
+}
+function pick(field,val){ st[field]=val||null; document.querySelectorAll(`[data-field="${field}"] button`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===val?'true':'false')); }
+function prefill(r){
+  if(!r) return;
+  $('name').value=r.name||''; $('email').value=r.email||'';
+  pick('attend', r.attending?'yes':'no'); st.count=Math.max(1,r.party_size||1); $('count').textContent=st.count;
+  $('others').value=r.guest_names||''; pick('from',r.flying_from); pick('hotel',r.needs_hotel);
+  $('diet').value=r.dietary||''; $('song').value=r.song||''; $('note').value=r.note||'';
+}
+async function checkEmailStep(){
+  const t=T[lang], em=$('email').value.trim().toLowerCase();
+  const mine = (editSession && editSession.email===em) || (authEmail && authEmail===em);
+  if(mine){ go(1); return; }
+  busy(true,t.b_checking); const s=await rpc('rsvp_email_status',{p_email:em}); busy(false);
+  if(s==='exists'){
+    if(editSession||authEmail){ setErr(1,t.e_taken); $('email').focus(); return; }   // editing: can't take someone else's email
+    await startVerify(em); return;
+  }
+  go(1);   // new email (or offline: the final step handles it)
+}
+async function verifyCode(){
+  const t=T[lang], code=$('code').value.replace(/\s/g,'');
+  if(!/^\d{6,10}$/.test(code)){ setErr(7,t.v_bad); return; }
+  busy(true,t.b_checking);
+  const r=await api('/auth/v1/verify',{type:'email',email:verifyEmail,token:code});
+  if(!r.ok||!r.data||!r.data.access_token){ busy(false); setErr(7,t.v_wrong); return; }
+  authToken=r.data.access_token; authEmail=verifyEmail; editSession=null;
+  const row=await rpc('get_my_rsvp',{},authToken);
+  busy(false); prefill(row); notice(t.v_welcome); dir=1; step=2; renderStep(true);
+  document.querySelector('.form-card').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+$('resend').onclick=async()=>{ if(!verifyEmail) return; setErr(7); const ok=await sendCode(verifyEmail); setErr(7, ok?T[lang].v_resent:T[lang].v_send_fail); };
+$('otherEmail').onclick=()=>{ verifyEmail=null; $('email').value=''; dir=-1; step=1; setErr(7); renderStep(true); $('email').focus(); };
 function showDone(saved,d){
   const t=T[lang]; lastDone={saved,data:d};
   $('form').style.display='none'; $('progress').style.visibility='hidden'; $('stepnum').style.visibility='hidden'; $('done').classList.add('on');
-  if(saved){ $('doneT').textContent=d.attend==='yes'?t.d_yes_t:t.d_no_t; $('doneB').textContent=d.attend==='yes'?t.d_yes_b:t.d_no_b; $('fallback').style.display='none'; }
+  if(saved==='updated'){ $('doneT').textContent=t.d_upd_t; $('doneB').textContent=t.d_upd_b; $('fallback').style.display='none'; }
+  else if(saved){ $('doneT').textContent=d.attend==='yes'?t.d_yes_t:t.d_no_t; $('doneB').textContent=d.attend==='yes'?t.d_yes_b:t.d_no_b; $('fallback').style.display='none'; }
   else{ $('doneT').textContent=t.fb_t; $('doneB').textContent=''; $('fallback').style.display='block';
     const txt=summaryLines(d).map(([k,v])=>k+': '+v).join('\n'); $('summary').textContent=txt;
     $('mailBtn').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('RSVP: '+d.name)+'&body='+encodeURIComponent(txt); }
 }
 $('form').addEventListener('submit',async e=>{
-  e.preventDefault(); if(!validate()) return;
+  e.preventDefault(); const t=T[lang];
+  if(step===7){ await verifyCode(); return; }
+  if(!validate()) return;
+  if(step===1){ await checkEmailStep(); return; }
   if(step!==6){ go(1); return; }
-  const d=collect(), btn=$('next'); btn.disabled=true; btn.textContent=T[lang].b_sending;
-  const bot=$('website').value.trim()!=='';
-  const saved = bot ? true : await saveRsvp(d);
-  btn.disabled=false; btn.textContent=T[lang].b_send;
-  showDone(saved,d); document.querySelector('.form-card').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); if(d.attend==='yes') confetti();
+  const d=collect();
+  if($('website').value.trim()!==''){ showDone(true,d); return; }   // bot trap
+  busy(true,t.b_sending);
+  let res;
+  if(authToken) res=await rpc('update_my_rsvp',{p:payload(d)},authToken);
+  else if(editSession) res=await rpc('update_rsvp_with_token',{p_id:editSession.id,p_token:editSession.token,p:payload(d)});
+  else res=await rpc('submit_rsvp',{p:payload(d)});
+  busy(false);
+  const status=res&&res.status;
+  if(status==='created'||status==='updated'){
+    const firstTime = status==='created';
+    if(res.token) editSession={id:res.id,token:res.token,email:(res.email||d.email).toLowerCase()};
+    else if(editSession) editSession.email=(res.email||d.email).toLowerCase();
+    if(authToken){ authEmail=(res.email||d.email).toLowerCase(); }
+    notice(null);
+    showDone(firstTime?true:'updated',d); document.querySelector('.form-card').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    if(firstTime && d.attend==='yes') confetti();
+    return;
+  }
+  if(status==='exists'){ await startVerify(d.email.toLowerCase()); return; }
+  if(status==='email_taken'){ dir=-1; step=1; renderStep(true); setErr(1,t.e_taken); return; }
+  if(status==='denied'){ editSession=null; await startVerify(d.email.toLowerCase()); return; }
+  if(status==='invalid'){ dir=-1; step=1; renderStep(true); setErr(1,t.e_generic); return; }
+  showDone(false,d);   // could not reach the database: show copy + email fallback
 });
-$('edit').onclick=()=>{ lastDone=null; $('done').classList.remove('on'); $('form').style.display='flex'; $('progress').style.visibility=''; $('stepnum').style.visibility=''; step=1; renderStep(true); };
+$('edit').onclick=()=>{ lastDone=null; $('done').classList.remove('on'); $('form').style.display='flex'; $('progress').style.visibility=''; $('stepnum').style.visibility=''; dir=-1; step=1; renderStep(true); };
 $('copyBtn').onclick=async()=>{ try{ await navigator.clipboard.writeText($('summary').textContent); $('copyBtn').textContent=T[lang].fb_copied; setTimeout(()=>$('copyBtn').textContent=T[lang].fb_copy,1800);}catch(e){ const r=document.createRange(); r.selectNodeContents($('summary')); const s=getSelection(); s.removeAllRanges(); s.addRange(r);} };
 /* ---------- confetti in rosette colors ---------- */
 function confetti(){
