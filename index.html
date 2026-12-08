@@ -231,9 +231,56 @@ footer .fine{margin-top:50px;font:500 11px var(--sans);letter-spacing:.3em;text-
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- password gate ---------- */
+.gate{position:fixed;inset:0;z-index:200;background:#141312;color:#fff;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:84px 24px 48px;transition:opacity .5s}
+html.unlocked .gate{display:none}
+html:not(.unlocked) body{overflow:hidden}
+.gate.leaving{opacity:0;pointer-events:none}
+.gate-in{width:100%;max-width:420px;text-align:center}
+.gate .lang{position:absolute;top:22px;right:22px;margin:0}
+.gate-names{font-family:var(--script);font-size:clamp(56px,14vw,88px);line-height:1.05;margin:0}
+.gate-names span{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-2);line-height:1.4}
+.gate-date{font:500 12.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#fff;margin:22px 0 0}
+.gate-rule{width:56px;height:1px;background:var(--gold);margin:30px auto}
+.gate-lead{font:300 16px/1.65 var(--sans);color:rgba(255,255,255,.82);margin:0 0 28px}
+.gate form{display:grid;gap:18px;text-align:left}
+.gate label{display:block;font:500 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+.gate input{width:100%;box-sizing:border-box;font:400 17px var(--sans);color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:0;padding:14px 16px;outline:none;transition:border-color .2s}
+.gate input:focus{border-color:var(--gold)}
+.gate input[aria-invalid="true"]{border-color:#E08B78}
+.gate .btn{width:100%;margin-top:6px;padding:17px 20px;font-size:12.5px;border-color:var(--gold);color:#fff;background:transparent}
+.gate .btn:hover,.gate .btn:focus-visible{background:var(--gold);color:var(--ink)}
+.gate .btn:disabled{opacity:.6;cursor:default}
+.gate-err{margin:0;font:400 14.5px/1.5 var(--sans);color:#F0A493}
+.gate-small{font:300 13px/1.6 var(--sans);color:rgba(255,255,255,.55);margin:22px 0 0}
+@media (prefers-reduced-motion:reduce){.gate{transition:none}}
 </style>
+<script>
+try{ if(/(?:^|;\s*)nk_gate=1/.test(document.cookie) || localStorage.getItem('nk_gate')==='1') document.documentElement.classList.add('unlocked'); }catch(e){}
+</script>
 </head>
 <body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+  </div>
+  <div class="gate-in">
+    <p class="gate-names" id="gateTitle">Natalia <span>&amp;</span> Kevin</p>
+    <p class="gate-date" data-i="hero_date">Thursday, August 10, 2028</p>
+    <div class="gate-rule"></div>
+    <p class="gate-lead" data-i="gate_lead">This site is just for our guests. Enter your email and the password we shared with you.</p>
+    <form id="gateForm" novalidate>
+      <div><label for="gEmail" data-i="gate_email">Your email</label><input id="gEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
+      <div><label for="gPass" data-i="gate_pass">Password</label><input id="gPass" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></div>
+      <p class="gate-err" id="gateErr" role="alert" hidden></p>
+      <button class="btn" type="submit" id="gateGo" data-i="gate_go">Enter</button>
+    </form>
+    <p class="gate-small" data-i="gate_small">We only use your email to know who received our save the date.</p>
+  </div>
+</div>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -432,6 +479,7 @@ en:{
  hero_when:"are getting married in Poland on Thursday, August 10, 2028.",
  hero_tag:"Bring your dancing shoes. Formal invitation to follow.",
  hero_rsvp:"RSVP", hero_trip:"Plan your trip", days_to_go:"days to go", cue:"Scroll",
+ gate_lead:"This site is just for our guests. Enter your email and the password we shared with you.", gate_email:"Your email", gate_pass:"Password", gate_go:"Enter", gate_busy:"Checking…", gate_bad_pw:"That password isn't right. Try again.", gate_bad_email:"Enter a valid email address.", gate_small:"We only use your email to know who received our save the date.",
  hero_date:"Thursday, August 10, 2028", hero_place:"Podkarpacie, Poland",
  hero_welcome:"Welcome to our wedding website! Whether you're flying across an ocean or driving down the road, everything you need to know before you celebrate with us is right here. Bring your dancing shoes. Formal invitation to follow.",
  plan_title:"The plan, from now until the dance floor", plan_lead:"Here's what happens between today and the last song.",
@@ -502,6 +550,7 @@ pl:{
  hero_when:"biorą ślub w Polsce w czwartek, 10 sierpnia 2028.",
  hero_tag:"Pakujcie buty do tańca. Oficjalne zaproszenie wkrótce.",
  hero_rsvp:"Potwierdź obecność", hero_trip:"Zaplanuj podróż", days_to_go:"dni do ślubu", cue:"Przewiń",
+ gate_lead:"Ta strona jest tylko dla naszych gości. Wpisz swój e‑mail i hasło, które Ci przesłaliśmy.", gate_email:"Twój e‑mail", gate_pass:"Hasło", gate_go:"Wejdź", gate_busy:"Sprawdzam…", gate_bad_pw:"To hasło jest nieprawidłowe. Spróbuj jeszcze raz.", gate_bad_email:"Wpisz poprawny adres e-mail.", gate_small:"E‑mail pozwoli nam sprawdzić, do kogo dotarło nasze zawiadomienie.",
  hero_date:"Czwartek, 10 sierpnia 2028", hero_place:"Podkarpacie, Polska",
  hero_welcome:"Witajcie na naszej stronie ślubnej! Niezależnie od tego, czy lecicie przez ocean, czy macie do nas kawałek drogi, znajdziecie tu wszystko, co warto wiedzieć przed wspólnym świętowaniem. Pakujcie buty do tańca. Oficjalne zaproszenie wkrótce.",
  plan_title:"Plan, od dziś aż po parkiet", plan_lead:"Co wydarzy się między dzisiejszym dniem a ostatnią piosenką.",
@@ -728,6 +777,48 @@ async function api(path,body,bearer){
   }catch(e){ return {ok:false,data:null}; } finally{ clearTimeout(timer); }
 }
 const rpc=async(fn,args,bearer)=>{ const r=await api('/rest/v1/rpc/'+fn,args,bearer); return r.ok?r.data:null; };
+
+/* ---------- password gate ---------- */
+const Gate=(()=>{
+  const el=$('gate'), form=$('gateForm'), em=$('gEmail'), pw=$('gPass'), err=$('gateErr'), go=$('gateGo');
+  const HASH='5d8e8e28a396f22a484e44fc473bb7a33ad218553b038f60739d0a1041f301da';
+  const store=(k,v)=>{try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){}};
+  const read=k=>{try{ return localStorage.getItem(k); }catch(e){ return null; }};
+  const norm=v=>(v||'').replace(/\s+/g,'').toUpperCase();
+  const others=()=>[...document.body.children].filter(c=>c!==el&&c.tagName!=='SCRIPT');
+  function prefillRsvp(){ const e=read('nk_gate_email'), f=$('email'); if(e&&f&&!f.value) f.value=e; }
+  async function localCheck(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(v))); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===HASH; }catch(e){ return false; } }
+  async function syncPending(){ const p=read('nk_gate_pending'); if(!p) return; try{ const d=JSON.parse(p); const r=await api('/rest/v1/rpc/site_unlock',{p_email:d.e,p_password:d.p,p_lang:lang}); if(r.ok) store('nk_gate_pending',null); }catch(e){} }
+  function unlock(email){
+    const sec=location.protocol==='https:'?'; Secure':'';
+    try{ document.cookie='nk_gate=1; Max-Age=63072000; Path=/; SameSite=Lax'+sec; }catch(e){}
+    store('nk_gate','1'); store('nk_gate_email',email); prefillRsvp();
+    others().forEach(c=>c.removeAttribute('inert'));
+    document.documentElement.classList.add('unlocked');
+    el.classList.add('leaving'); setTimeout(()=>el.remove(),reduce?0:520); // removed, so Safari re-reads the nav colour for the status bar
+  }
+  function fail(key,field){ err.textContent=T[lang][key]; err.hidden=false; [em,pw].forEach(i=>i.setAttribute('aria-invalid',i===field?'true':'false')); field.focus(); }
+  if(document.documentElement.classList.contains('unlocked')){ el.remove(); prefillRsvp(); syncPending(); return {}; }
+  others().forEach(c=>c.setAttribute('inert',''));
+  const saved=read('nk_gate_email'); if(saved) em.value=saved;
+  if(matchMedia('(pointer:fine)').matches) (saved?pw:em).focus();
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); err.hidden=true;
+    const email=em.value.trim().toLowerCase(), pass=pw.value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('gate_bad_email',em);
+    if(!norm(pass)) return fail('gate_bad_pw',pw);
+    go.disabled=true; go.textContent=T[lang].gate_busy;
+    const r=await api('/rest/v1/rpc/site_unlock',{p_email:email,p_password:pass,p_lang:lang});
+    go.disabled=false; go.textContent=T[lang].gate_go;
+    if(r.ok&&r.data==='ok') return unlock(email);
+    if(r.ok&&r.data==='bad_email') return fail('gate_bad_email',em);
+    if(r.ok) return fail('gate_bad_pw',pw);
+    // could not reach the server: check here, and send the email next visit
+    if(await localCheck(pass)){ store('nk_gate_pending',JSON.stringify({e:email,p:pass})); return unlock(email); }
+    fail('gate_bad_pw',pw);
+  });
+  return {};
+})();
 function payload(d){ return {name:d.name,email:d.email,attending:d.attend==='yes',party_size:d.attend==='yes'?d.count:0,guest_names:d.others||null,
   flying_from:d.from||null,needs_hotel:d.hotel||null,dietary:d.diet||null,song:d.song||null,note:d.note||null,lang:d.lang}; }
 function busy(on,label){ const b=$('next'); b.disabled=on; if(on) b.textContent=label; else renderStep(false); }
