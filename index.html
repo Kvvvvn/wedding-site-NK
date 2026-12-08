@@ -784,13 +784,13 @@ const rpc=async(fn,args,bearer)=>{ const r=await api('/rest/v1/rpc/'+fn,args,bea
 /* ---------- password gate ---------- */
 const Gate=(()=>{
   const el=$('gate'), form=$('gateForm'), em=$('gEmail'), pw=$('gPass'), err=$('gateErr'), go=$('gateGo');
-  const HASH='5d8e8e28a396f22a484e44fc473bb7a33ad218553b038f60739d0a1041f301da';
+  const HASHES=['5d8e8e28a396f22a484e44fc473bb7a33ad218553b038f60739d0a1041f301da','3532e42d7a852af10565ca217f9148f67accbfdb7f2a5a6b6d5a7d26d59587f5']; // English and Polish passwords
   const store=(k,v)=>{try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){}};
   const read=k=>{try{ return localStorage.getItem(k); }catch(e){ return null; }};
   const norm=v=>(v||'').replace(/\s+/g,'').toUpperCase();
   const others=()=>[...document.body.children].filter(c=>c!==el&&c.tagName!=='SCRIPT');
   function prefillRsvp(){ const e=read('nk_gate_email'), f=$('email'); if(e&&f&&!f.value) f.value=e; }
-  async function localCheck(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(v))); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===HASH; }catch(e){ return false; } }
+  async function localCheck(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(v))); return HASHES.includes([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')); }catch(e){ return false; } }
   async function syncPending(){ const p=read('nk_gate_pending'); if(!p) return; try{ const d=JSON.parse(p); const r=await api('/rest/v1/rpc/site_unlock',{p_email:d.e,p_password:d.p,p_lang:lang}); if(r.ok) store('nk_gate_pending',null); }catch(e){} }
   function unlock(email){
     const sec=location.protocol==='https:'?'; Secure':'';
